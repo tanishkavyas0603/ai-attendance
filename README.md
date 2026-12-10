@@ -32,7 +32,6 @@ Smart classroom attendance web app built with **Streamlit**, **Supabase**, **dli
 
 ## Deployment
 
-- **Hugging Face Spaces (Streamlit SDK, recommended for Face + Voice AI):**
-  - Create a Streamlit Space (Python 3.11/3.12), push this repo, and set `SUPABASE_URL`, `SUPABASE_KEY`, and `APP_DOMAIN` in **Settings → Variables and secrets**.
-- **Streamlit Community Cloud:**
-  - Connect your GitHub repo (`app.py`, Python 3.11/3.12) and add `SUPABASE_URL`, `SUPABASE_KEY`, and `APP_DOMAIN` in **App settings → Secrets**.
+
+- **Streamlit Community Cloud : https://presently.streamlit.app/
+  
