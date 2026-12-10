@@ -83,6 +83,16 @@ def get_student_subjects(student_id):
     return response.data
 
 
+def get_subject_students(subject_id):
+    response = (
+        supabase.table('subject_students')
+        .select('*, students(*)')
+        .eq('subject_id', subject_id)
+        .execute()
+    )
+    return response.data
+
+
 def get_student_attendance(student_id):
     response = supabase.table('attendance_logs').select('*, subjects(*)').eq('student_id', student_id).execute()
     return response.data

@@ -2,7 +2,7 @@ import streamlit as st
 
 from src.pipelines.voice_pipeline import process_bulk_audio
 
-from src.database.config import supabase
+from src.database.db import get_subject_students
 
 import pandas as pd
 
@@ -24,8 +24,7 @@ def voice_attendance_dialog(selected_subject_id):
             return
 
         with st.spinner('Processing Audio data'):
-            enrolled_res = supabase.table('subject_students').select("*, students(*)").eq('subject_id',selected_subject_id ).execute()
-            enrolled_students = enrolled_res.data
+            enrolled_students = get_subject_students(selected_subject_id)
 
             if not enrolled_students:
                 st.warning('No students enrolled in this course')
