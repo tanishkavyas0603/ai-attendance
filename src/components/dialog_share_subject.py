@@ -1,17 +1,11 @@
-import os
-import streamlit as st
-
-import segno
 import io
+import segno
+import streamlit as st
+from src.database.config import _get_config_value
 
 
 def _get_app_domain() -> str:
-    domain = os.environ.get("APP_DOMAIN")
-    if not domain:
-        try:
-            domain = st.secrets.get("APP_DOMAIN")
-        except Exception:
-            domain = None
+    domain = _get_config_value("APP_DOMAIN")
     if not domain:
         return "https://your-app-url.streamlit.app"
     domain = domain.rstrip("/")
@@ -20,29 +14,27 @@ def _get_app_domain() -> str:
     return domain
 
 
-@st.dialog("Share Class Link")
+@st.dialog("Share Class Enrollment", width="large")
 def share_subject_dialog(subject_name, subject_code):
     app_domain = _get_app_domain()
     join_url = f"{app_domain}/?join-code={subject_code}"
 
-    st.header("Scan to Join")
+    st.subheader(f"{subject_name} ({subject_code})")
+    st.caption("Students can scan the QR code or enter the join code inside the Student Portal.")
 
     qr = segno.make(join_url)
-
     out = io.BytesIO()
+    qr.save(out, kind="png", scale=10, border=1)
 
-    qr.save(out, kind='png', scale=10, border=1)
-
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns([1.2, 1], gap="medium")
 
     with col1:
-        st.markdown('### Copy Link')
+        st.markdown("**Direct Join Link**")
         st.code(join_url, language="text")
+        st.markdown("**Subject Join Code**")
         st.code(subject_code, language="text")
-        st.info('Copy this link to share on Whatsapp or Email')
+        st.info("Share this link or code with students to enable one-click enrollment.")
 
     with col2:
-        st.markdown('### Scan to Join')
-        st.image(out.getvalue(), caption='QRCODE for class joining')
-
-        
+        st.markdown("**QR Code**")
+        st.image(out.getvalue(), caption="Scan to join class", width="stretch")
